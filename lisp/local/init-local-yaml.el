@@ -51,7 +51,8 @@ mise tool.")
     "Enable `yaml-pro-ts-mode' when the YAML grammar is available."
     (when (and (fboundp 'treesit-ready-p) (treesit-ready-p 'yaml t))
       (yaml-pro-ts-mode 1)))
-  (add-hook 'yaml-mode-hook #'scotte/yaml-pro-maybe-enable))
+  ;; (add-hook 'yaml-mode-hook #'scotte/yaml-pro-maybe-enable)
+  )
 
 (provide 'init-local-yaml)
 ;;; init-local-yaml.el ends here
