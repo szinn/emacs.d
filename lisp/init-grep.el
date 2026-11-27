@@ -16,6 +16,7 @@
 
 (when (and (executable-find "rg")
            (maybe-require-package 'rg))
+  (setq-default rg-command-line-flags '("--hidden" "--glob=!.git" "--glob=!.jj"))
   (global-set-key (kbd "M-?") 'rg-project))
 
 
