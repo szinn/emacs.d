@@ -17,6 +17,7 @@
              (expand-file-name "local" (file-name-directory load-file-name)))
 
 (require 'init-local-env)
+(require 'init-local-mise)
 (require 'init-local-editing-utils)
 (require 'init-local-eglot)
 (require 'init-local-projectile)
