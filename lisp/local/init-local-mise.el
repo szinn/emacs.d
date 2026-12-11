@@ -9,11 +9,24 @@
 
 ;;; Code:
 
+(defvar scotte/mise-ignored-dirs
+  '("~/Development/PublicRepos/")
+  "Directories whose buffers mise.el leaves alone.
+For untrusted projects: without this, mise.el asks to trust them on
+every new buffer (each dired navigation).")
+
 (when (maybe-require-package 'mise)
+  (defun scotte/mise-ignored-dir-p ()
+    "Return non-nil if `default-directory' is under `scotte/mise-ignored-dirs'."
+    (let ((dir (file-truename default-directory)))
+      (seq-some (lambda (d) (file-in-directory-p dir (file-truename d)))
+                scotte/mise-ignored-dirs)))
+
   (defun scotte/mise-exclude-p ()
-    "Skip mise.el's default exclusions and buffers under an .envrc."
+    "Skip mise.el's defaults, buffers under an .envrc, and ignored dirs."
     (or (mise-default-exclude)
-        (locate-dominating-file default-directory ".envrc")))
+        (locate-dominating-file default-directory ".envrc")
+        (scotte/mise-ignored-dir-p)))
   (setq mise-exclude-predicate #'scotte/mise-exclude-p)
   (add-hook 'after-init-hook #'global-mise-mode))
 
