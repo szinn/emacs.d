@@ -10,7 +10,9 @@
 ;;; Code:
 
 (defvar scotte/mise-ignored-dirs
-  '("~/Development/PublicRepos/")
+  '("~/Development/PublicRepos/"
+    "~/.local/share/chezmoi"
+    )
   "Directories whose buffers mise.el leaves alone.
 For untrusted projects: without this, mise.el asks to trust them on
 every new buffer (each dired navigation).")
